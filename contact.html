@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Pottery Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--bark); margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-icon { font-size: 1.5rem; margin-top: .1rem; }
+    .contact-detail h4 { font-weight: 600; color: var(--bark); margin-bottom: .2rem; }
+    .contact-detail p { color: var(--text-muted); font-size: .9rem; margin: 0; }
+    .contact-form-card { background: #fff; border: 1px solid var(--border); border-radius: 1.25rem; padding: 2.5rem; }
+    .contact-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--bark); margin-bottom: 1.5rem; }
+    @media(max-width:768px) { .contact-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="announcement-bar"><span>🚚 Free Delivery on orders above ₹999 | Eco-friendly &amp; Handmade with Love ❤️</span></div>
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">🪴</div><div class="logo-text"><span class="logo-name">Pottery Hub</span><span class="logo-tagline">Clay with a Purpose</span></div></a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <button class="auth-btn" id="authBtn" onclick="openAuth()">Login</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero"><div class="container"><p class="breadcrumb"><a href="index.html">Home</a> › Contact</p><h1>Contact Us</h1><p>We'd love to hear from you</p></div></section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Have a question about an order, want to place a bulk order, or just want to say hello? We're here for you.</p>
+        <div class="contact-detail"><div class="contact-icon">📧</div><div><h4>Email</h4><p>hello@potteryhub.in</p></div></div>
+        <div class="contact-detail"><div class="contact-icon">📞</div><div><h4>Phone / WhatsApp</h4><p>+91 9353284878</p><p style="font-size:.8rem;color:var(--text-muted)">Mon–Sat, 9am–6pm IST</p></div></div>
+        <div class="contact-detail"><div class="contact-icon">📍</div><div><h4>Workshop &amp; HQ</h4><p>Pottery Lane, Sanganer<br/>karnataka , jayanagar 560070</p></div></div>
+        <div class="contact-detail"><div class="contact-icon">🚚</div><div><h4>Delivery</h4><p>Pan-India delivery in 5–7 business days.<br/>Free delivery on orders above ₹999.</p></div></div>
+      </div>
+      <div class="contact-form-card">
+        <h3>Send us a Message</h3>
+        <input type="text" id="cfName" placeholder="Your Name" class="form-input"/>
+        <input type="email" id="cfEmail" placeholder="Email Address" class="form-input"/>
+        <input type="text" id="cfSubject" placeholder="Subject" class="form-input"/>
+        <textarea id="cfMessage" placeholder="Your message…" class="form-input" rows="5"></textarea>
+        <button class="btn-primary full-width" onclick="sendContactForm()" style="margin-top:.25rem">Send Message 📨</button>
+        <div id="cfMsg" style="margin-top:.75rem;font-size:.88rem;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar"><div class="cart-header"><h3>Your Cart 🛒</h3><button onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="cart-total"><span>Total:</span><strong id="cartTotal">₹0</strong></div><a href="shop.html" class="btn-primary full-width" style="display:block;text-align:center">Go to Shop</a></div></aside>
+<div class="modal-overlay" id="authModal"><div class="modal"><button class="modal-close" onclick="closeAuth()">✕</button><h2 id="authTitle">Login</h2><div id="authForms"><div id="loginForm"><input type="email" id="loginEmail" placeholder="Email" class="form-input"/><input type="password" id="loginPass" placeholder="Password" class="form-input"/><button class="btn-primary full-width" onclick="handleLogin()">Login</button><p class="auth-switch">No account? <a href="#" onclick="switchToSignup()">Sign up</a></p></div><div id="signupForm" style="display:none"><input type="text" id="signupName" placeholder="Full name" class="form-input"/><input type="email" id="signupEmail" placeholder="Email" class="form-input"/><input type="password" id="signupPass" placeholder="Password" class="form-input"/><button class="btn-primary full-width" onclick="handleSignup()">Create Account</button><p class="auth-switch"><a href="#" onclick="switchToLogin()">Back to Login</a></p></div></div><div id="authMsg" class="auth-msg"></div></div></div>
+
+<footer class="footer"><div class="container footer-grid"><div><div class="logo"><div class="logo-icon">🪴</div><div class="logo-text"><span class="logo-name">Potty Hub</span><span class="logo-tagline">Clay with a Purpose</span></div></div></div><div><h4>Links</h4><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div><h4>Contact</h4><p>📧 hello@pottyhub.in</p><p>📞 +91 98765 43210</p></div></div><div class="footer-bottom"><p>© 2026 Potty Hub. All rights reserved.</p></div></footer>
+
+<script src="supabase-config.js"></script>
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="main.js"></script>
+<script>
+// Stub for pages without checkout
+function proceedToCheckout() { window.location.href = 'shop.html'; }
+function openCheckout() {}
+function closeCheckout() {}
+
+async function sendContactForm() {
+  const name = document.getElementById('cfName').value.trim();
+  const email = document.getElementById('cfEmail').value.trim();
+  const subject = document.getElementById('cfSubject').value.trim();
+  const message = document.getElementById('cfMessage').value.trim();
+  const msgEl = document.getElementById('cfMsg');
+
+  if (!name || !email || !message) {
+    msgEl.textContent = 'Please fill in all required fields.';
+    msgEl.style.color = '#B91C1C';
+    return;
+  }
+
+  // In production: save to Supabase 'contact_messages' table or send via email API
+  msgEl.textContent = '✓ Message sent! We\'ll get back to you within 24 hours.';
+  msgEl.style.color = '#15803D';
+  document.getElementById('cfName').value = '';
+  document.getElementById('cfEmail').value = '';
+  document.getElementById('cfSubject').value = '';
+  document.getElementById('cfMessage').value = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop – Pottery Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span>🚚 Free Delivery on orders above ₹999 &nbsp;|&nbsp; Eco-friendly &amp; Handmade with Love ❤️</span>
+</div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🪴</div>
+      <div class="logo-text">
+        <span class="logo-name">Pottery Hub</span>
+        <span class="logo-tagline">Clay with a Purpose</span>
+      </div>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link active">Shop</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="shop.html?cat=cookware">Cookware</a>
+          <a href="shop.html?cat=storage">Storage Pots</a>
+          <a href="shop.html?cat=decor">Decor &amp; Diyas</a>
+          <a href="shop.html?cat=serveware">Serveware</a>
+          <a href="shop.html?cat=drinkware">Drinkware</a>
+        </div>
+      </div>
+      <a href="shop.html?deals=1" class="nav-link">Combo Deals</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search products…" oninput="filterProducts()"/>
+        <button class="search-btn">🔍</button>
+      </div>
+      <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <button class="auth-btn" id="authBtn" onclick="openAuth()">Login</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- SHOP HERO -->
+<section class="page-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Home</a> › Shop</p>
+    <h1>Our Collection</h1>
+    <p>Handcrafted with love — browse 200+ terracotta &amp; clay products</p>
+  </div>
+</section>
+
+<!-- SHOP LAYOUT -->
+<section class="shop-section section">
+  <div class="container shop-layout">
+
+    <!-- SIDEBAR FILTERS -->
+    <aside class="shop-sidebar">
+      <h3>Filter</h3>
+      <div class="filter-group">
+        <label class="filter-label">Category</label>
+        <label class="filter-check"><input type="radio" name="cat" value="all" checked onchange="filterProducts()"/> All</label>
+        <label class="filter-check"><input type="radio" name="cat" value="cookware" onchange="filterProducts()"/> Cookware</label>
+        <label class="filter-check"><input type="radio" name="cat" value="storage" onchange="filterProducts()"/> Storage Pots</label>
+        <label class="filter-check"><input type="radio" name="cat" value="decor" onchange="filterProducts()"/> Decor &amp; Diyas</label>
+        <label class="filter-check"><input type="radio" name="cat" value="serveware" onchange="filterProducts()"/> Serveware</label>
+        <label class="filter-check"><input type="radio" name="cat" value="drinkware" onchange="filterProducts()"/> Drinkware</label>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Price Range</label>
+        <div class="price-range">
+          <input type="range" id="priceMax" min="100" max="2000" value="2000" oninput="updatePrice(this.value); filterProducts()"/>
+          <span>Up to ₹<span id="priceVal">2000</span></span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Sort By</label>
+        <select class="form-input" id="sortBy" onchange="filterProducts()">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS -->
+    <div class="shop-main">
+      <div class="shop-bar">
+        <span id="productCount">Loading…</span>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="loading-spinner">Loading products…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Cart 🛒</h3><button onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total:</span><strong id="cartTotal">₹0</strong></div>
+    <button class="btn-primary full-width" onclick="proceedToCheckout()">Checkout →</button>
+  </div>
+</aside>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <h2 id="authTitle">Login</h2>
+    <div id="authForms">
+      <div id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email address" class="form-input"/>
+        <input type="password" id="loginPass" placeholder="Password" class="form-input"/>
+        <button class="btn-primary full-width" onclick="handleLogin()">Login</button>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+      </div>
+      <div id="signupForm" style="display:none">
+        <input type="text" id="signupName" placeholder="Full name" class="form-input"/>
+        <input type="email" id="signupEmail" placeholder="Email address" class="form-input"/>
+        <input type="password" id="signupPass" placeholder="Password (min 6 chars)" class="form-input"/>
+        <button class="btn-primary full-width" onclick="handleSignup()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+      </div>
+    </div>
+    <div id="authMsg" class="auth-msg"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <h2>Checkout</h2>
+    <div class="checkout-layout">
+      <div class="checkout-form">
+        <h3>Delivery Details</h3>
+        <input type="text" id="ckName" placeholder="Full Name" class="form-input"/>
+        <input type="email" id="ckEmail" placeholder="Email" class="form-input"/>
+        <input type="tel" id="ckPhone" placeholder="Phone Number" class="form-input"/>
+        <textarea id="ckAddress" placeholder="Full Address" class="form-input" rows="3"></textarea>
+        <input type="text" id="ckPin" placeholder="PIN Code" class="form-input"/>
+        <input type="text" id="ckCity" placeholder="City" class="form-input"/>
+      </div>
+      <div class="checkout-summary">
+        <h3>Order Summary</h3>
+        <div id="ckItems"></div>
+        <div class="ck-total"><span>Subtotal:</span><strong id="ckSubtotal">₹0</strong></div>
+        <div class="ck-total"><span>Delivery:</span><strong id="ckDelivery">₹0</strong></div>
+        <div class="ck-total total-row"><span>Total:</span><strong id="ckTotal">₹0</strong></div>
+        <button class="btn-primary full-width" onclick="payWithRazorpay()">Pay Now 💳</button>
+        <p class="secure-note">🔒 Secure payment via Razorpay</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="logo"><div class="logo-icon">🪴</div><div class="logo-text"><span class="logo-name">Pottery Hub</span><span class="logo-tagline">Clay with a Purpose</span></div></div>
+      <p style="margin-top:1rem;opacity:.7;font-size:.9rem">Bringing the ancient art of pottery to modern homes.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📧 hello@potteryhub.in</p>
+      <p>📞 +91 9353284878</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Pottery Hub. All rights reserved.</p></div>
+</footer>
+
+<script src="supabase-config.js"></script>
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="products.js"></script>
+<script src="checkout.js"></script>
+<script src="main.js"></script>
+<script>
+  // On shop page, read URL params and apply filters
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat');
+    if (cat) {
+      const radio = document.querySelector(`input[name="cat"][value="${cat}"]`);
+      if (radio) radio.checked = true;
+    }
+  });
+  function updatePrice(v) { document.getElementById('priceVal').textContent = v; }
+</script>
+</body>
+</html>

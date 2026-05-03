@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders - Pottery Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>My Orders</h2>
+    <button onclick="window.location.href='index.html'">⬅ Back</button>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div id="ordersList">Loading orders...</div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="orders.js"></script>
+
+</body>
+</html>
+

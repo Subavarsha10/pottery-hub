@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pottery Hub – Clay with a Purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Razorpay -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <span>🚚 Free Delivery on orders above ₹999 &nbsp;|&nbsp; Eco-friendly &amp; Handmade with Love ❤️</span>
+  <div class="social-links">
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Facebook">📘</a>
+    <a href="#" aria-label="Twitter">🐦</a>
+    <a href="#" aria-label="Pinterest">📌</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🪴</div>
+      <div class="logo-text">
+        <span class="logo-name">Pottery Hub</span>
+        <span class="logo-tagline">Clay with a Purpose</span>
+      </div>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="shop.html?cat=cookware">Cookware</a>
+          <a href="shop.html?cat=storage">Storage Pots</a>
+          <a href="shop.html?cat=decor">Decor &amp; Diyas</a>
+          <a href="shop.html?cat=serveware">Serveware</a>
+          <a href="shop.html?cat=drinkware">Drinkware</a>
+        </div>
+      </div>
+      <a href="shop.html?deals=1" class="nav-link">Combo Deals</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search products…"/>
+        <button class="search-btn" onclick="handleSearch()">🔍</button>
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="auth-btn" id="authBtn" onclick="openAuth()">Login</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-pre">✦ Handcrafted in India</p>
+    <h1 class="hero-title">Earthy Clay.<br/>Modern Life.</h1>
+    <p class="hero-sub">Discover premium terracotta &amp; clay products crafted by skilled artisans. Cook healthier, live sustainably.</p>
+    <div class="hero-cta">
+      <a href="shop.html" class="btn-primary">Explore Collection</a>
+      <a href="about.html" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>5,000+</strong><span>Happy Customers</span></div>
+      <div><strong>200+</strong><span>Products</span></div>
+      <div><strong>100%</strong><span>Handmade</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <img src="images/water-dispenser.jpg" alt="Clay Pots"/> 
+      <div class="hero-badge">New Arrivals 🌿</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <p>From kitchen essentials to home decor — all in clay</p>
+    </div>
+
+    <div class="cat-grid">
+
+      <a href="shop.html?cat=cookware" class="cat-card">
+        <div class="cat-img" style="background-image:url('images/cook-set.jpg')"></div>
+        <div class="cat-label">Cookware</div>
+      </a>
+
+      <a href="shop.html?cat=storage" class="cat-card">
+        <div class="cat-img" style="background-image:url('images/storage.jpg')"></div>
+        <div class="cat-label">Storage Pots</div>
+      </a>
+
+      <a href="shop.html?cat=decor" class="cat-card">
+        <div class="cat-img" style="background-image:url('images/premium-set.jpg')"></div>
+        <div class="cat-label">Decor & Diyas</div>
+      </a>
+
+      <a href="shop.html?cat=drinkware" class="cat-card">
+        <div class="cat-img" style="background-image:url('images/kulhad.jpg')"></div>
+        <div class="cat-label">Drinkware</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section section" id="featuredProducts">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Collection</h2>
+      <a href="shop.html" class="view-all">View All →</a>
+    </div>
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Injected by JS -->
+      <div class="loading-spinner">Loading products…</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us section">
+  <div class="container">
+    <div class="section-header"><h2>Why Pottery Hub?</h2></div>
+    <div class="why-grid">
+      <div class="why-card">🌿<h3>100% Natural</h3><p>No chemicals, no coatings — pure earth-fired clay.</p></div>
+      <div class="why-card">🏺<h3>Artisan Crafted</h3><p>Each piece hand-shaped by master potters from different regions of india.</p></div>
+      <div class="why-card">🚚<h3>Fast Delivery</h3><p>Delivered safely with eco-friendly bubble-free packaging.</p></div>
+      <div class="why-card">💯<h3>Quality Assured</h3><p>Every product is kiln-fired and quality checked before shipping.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section">
+  <div class="container">
+    <div class="section-header"><h2>What Customers Say</h2></div>
+    <div class="testi-grid">
+      <div class="testi-card"><p>"The clay water dispenser keeps water naturally cool. Best purchase ever!"</p><strong>— Priya S., Bengaluru</strong><div class="stars">★★★★</div></div>
+      <div class="testi-card"><p>"Absolutely love the Kulhad set. Chai tastes 10x better in these!"</p><strong>— Rahul M., Delhi</strong><div class="stars">★★★★★</div></div>
+      <div class="testi-card"><p>"Eco-friendly, beautiful, and durable. The cooking set is a game changer."</p><strong>— Anjali R., Mumbai</strong><div class="stars">★★★★★</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart 🛒</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-primary full-width" onclick="proceedToCheckout()">Checkout →</button>
+  </div>
+</aside>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <h2 id="authTitle">Login</h2>
+    <div id="authForms">
+      <div id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email address" class="form-input"/>
+        <input type="password" id="loginPass" placeholder="Password" class="form-input"/>
+        <button class="btn-primary full-width" onclick="handleLogin()">Login</button>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+      </div>
+      <div id="signupForm" style="display:none">
+        <input type="text" id="signupName" placeholder="Full name" class="form-input"/>
+        <input type="email" id="signupEmail" placeholder="Email address" class="form-input"/>
+        <input type="password" id="signupPass" placeholder="Password (min 6 chars)" class="form-input"/>
+        <button class="btn-primary full-width" onclick="handleSignup()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+      </div>
+    </div>
+    <div id="authMsg" class="auth-msg"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <h2>Checkout</h2>
+    <div class="checkout-layout">
+      <div class="checkout-form">
+        <h3>Delivery Details</h3>
+        <input type="text" id="ckName" placeholder="Full Name" class="form-input"/>
+        <input type="email" id="ckEmail" placeholder="Email" class="form-input"/>
+        <input type="tel" id="ckPhone" placeholder="Phone Number" class="form-input"/>
+        <textarea id="ckAddress" placeholder="Full Address" class="form-input" rows="3"></textarea>
+        <input type="text" id="ckPin" placeholder="PIN Code" class="form-input"/>
+        <input type="text" id="ckCity" placeholder="City" class="form-input"/>
+      </div>
+      <div class="checkout-summary">
+        <h3>Order Summary</h3>
+        <div id="ckItems"></div>
+        <div class="ck-total">
+          <span>Subtotal:</span><strong id="ckSubtotal">₹0</strong>
+        </div>
+        <div class="ck-total">
+          <span>Delivery:</span><strong id="ckDelivery">₹0</strong>
+        </div>
+        <div class="ck-total total-row">
+          <span>Total:</span><strong id="ckTotal">₹0</strong>
+        </div>
+        <button class="btn-primary full-width" onclick="payWithRazorpay()">Pay Now 💳</button>
+        <p class="secure-note">🔒 Secure payment via Razorpay</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="logo"><div class="logo-icon">🪴</div><div class="logo-text"><span class="logo-name">Pottery Hub</span><span class="logo-tagline">Clay with a Purpose</span></div></div>
+      <p style="margin-top:1rem;opacity:.7;font-size:.9rem">Bringing the ancient art of pottery to modern homes across India.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="#">Blog</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Track Order</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📧 hello@potteryhub.in</p>
+      <p>📞 +91 9353284878</p>
+      <p>📍 Jayanagar, Karnataka, India</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Pottery Hub. All rights reserved. Made with ❤️ in India.</p>
+  </div>
+</footer>
+
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="cart.js"></script>
+<script src="products.js"></script>
+<script src="checkout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
